@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ProjectsFilter } from '@/components/ProjectsFilter';
+import { projects, siteConfig } from '@/data/site';
+---
+
+<BaseLayout
+  title={`Projects — ${siteConfig.name}`}
+  description="Open-source libraries, web applications, and developer tools built with TypeScript, Astro, React, and Tailwind CSS."
+>
+  <section class="space-y-8">
+    <header class="space-y-2">
+      <h1 class="text-2xl font-medium tracking-tight text-foreground">
+        Projects
+      </h1>
+      <p class="text-[15px] leading-relaxed text-muted-foreground">
+        A selection of open-source packages, developer utilities, and web
+        applications I have built or maintain.
+      </p>
+    </header>
+
+    <ProjectsFilter client:load projects={projects} />
+  </section>
+</BaseLayout>

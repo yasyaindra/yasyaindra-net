@@ -1,0 +1,161 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BioToggle } from '@/components/BioToggle';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
+import { projects, siteConfig } from '@/data/site';
+import {
+  estimateReadingTime,
+  formatShortDate,
+  getPublishedPosts,
+} from '@/lib/blog';
+
+const posts = (await getPublishedPosts()).slice(0, 4);
+const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
+---
+
+<BaseLayout title={siteConfig.title} description={siteConfig.description}>
+  <section class="space-y-6">
+    <div class="space-y-1.5">
+      <h1 class="text-2xl font-medium tracking-tight text-foreground">
+        {siteConfig.name}
+      </h1>
+      <p class="text-sm text-muted-foreground">
+        {siteConfig.role} · {siteConfig.location}
+      </p>
+    </div>
+
+    <BioToggle
+      client:load
+      shortBio={siteConfig.bioShort}
+      longBio={siteConfig.bioLong}
+    />
+
+    <div class="flex flex-wrap gap-1.5 pt-1">
+      {
+        siteConfig.focusAreas.map((area) => (
+          <Badge variant="outline" className="font-normal text-xs">
+            {area}
+          </Badge>
+        ))
+      }
+    </div>
+  </section>
+
+  <Separator className="my-10" />
+
+  <section aria-labelledby="writing-heading" class="space-y-5">
+    <div class="flex items-baseline justify-between">
+      <h2 id="writing-heading" class="text-sm font-medium tracking-tight">
+        Writing
+      </h2>
+      <a
+        href="/blog"
+        class="text-xs text-muted-foreground transition-colors hover:text-foreground"
+      >
+        All posts →
+      </a>
+    </div>
+
+    <ul class="space-y-3">
+      {
+        posts.map((post) => (
+          <li>
+            <a
+              href={`/blog/${post.id}`}
+              class="group flex flex-col justify-between gap-1 rounded-md py-1.5 sm:flex-row sm:items-baseline sm:gap-4"
+            >
+              <span class="text-[15px] text-foreground underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-zinc-300 dark:group-hover:decoration-zinc-700">
+                {post.data.title}
+              </span>
+              <span class="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
+                {formatShortDate(post.data.pubDate)} ·{' '}
+                {estimateReadingTime(post.body)}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <Separator className="my-10" />
+
+  <section aria-labelledby="projects-heading" class="space-y-5">
+    <div class="flex items-baseline justify-between">
+      <h2 id="projects-heading" class="text-sm font-medium tracking-tight">
+        Selected Projects
+      </h2>
+      <a
+        href="/projects"
+        class="text-xs text-muted-foreground transition-colors hover:text-foreground"
+      >
+        View all →
+      </a>
+    </div>
+
+    <div class="grid gap-3">
+      {
+        featuredProjects.map((project) => (
+          <a
+            href={project.liveUrl ?? project.repoUrl ?? '/projects'}
+            target={project.liveUrl || project.repoUrl ? '_blank' : undefined}
+            rel={
+              project.liveUrl || project.repoUrl
+                ? 'noopener noreferrer'
+                : undefined
+            }
+            class="group flex items-start justify-between gap-4 rounded-lg border border-border/70 p-4 transition-colors hover:border-zinc-400/80 hover:bg-muted/30 dark:hover:border-zinc-600"
+          >
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-medium text-foreground">
+                  {project.title}
+                </h3>
+                {project.highlight && (
+                  <span class="font-mono text-[11px] text-muted-foreground">
+                    {project.highlight}
+                  </span>
+                )}
+              </div>
+              <p class="text-sm leading-relaxed text-muted-foreground">
+                {project.description}
+              </p>
+            </div>
+            <span
+              aria-hidden="true"
+              class="shrink-0 text-xs text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+            >
+              ↗
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <Separator className="my-10" />
+
+  <section aria-labelledby="connect-heading" class="space-y-3">
+    <h2 id="connect-heading" class="text-sm font-medium tracking-tight">
+      Connect
+    </h2>
+    <p class="text-sm leading-relaxed text-muted-foreground">
+      {siteConfig.availability}. Reach out directly via the{' '}
+      <a
+        href="/contact"
+        class="text-foreground underline decoration-zinc-300 underline-offset-4 transition-colors hover:decoration-foreground dark:decoration-zinc-700"
+      >
+        contact page
+      </a>{' '}
+      or send an email to{' '}
+      <a
+        href={`mailto:${siteConfig.email}`}
+        class="font-mono text-xs text-foreground underline decoration-zinc-300 underline-offset-4 transition-colors hover:decoration-foreground dark:decoration-zinc-700"
+      >
+        {siteConfig.email}
+      </a>
+      .
+    </p>
+  </section>
+</BaseLayout>

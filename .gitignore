@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Astro build & cache
+dist/
+.astro/
+
+# Vercel
+.vercel/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

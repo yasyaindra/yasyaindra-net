@@ -1,0 +1,13 @@
+---
+interface Props {
+  filename: string;
+  language?: string;
+}
+
+const { filename, language } = Astro.props;
+---
+
+<div class="not-prose mt-6 -mb-4 flex items-center justify-between rounded-t-lg border border-b-0 border-border bg-muted/80 px-3.5 py-2 font-mono text-xs text-muted-foreground">
+  <span>{filename}</span>
+  {language && <span class="uppercase tracking-wider text-[10px]">{language}</span>}
+</div>

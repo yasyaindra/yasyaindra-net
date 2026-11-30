@@ -1,0 +1,68 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ContactForm } from '@/components/ContactForm';
+import { CopyEmailButton } from '@/components/CopyEmailButton';
+import { Separator } from '@/components/ui/separator';
+import { siteConfig } from '@/data/site';
+---
+
+<BaseLayout
+  title={`Contact — ${siteConfig.name}`}
+  description="Get in touch for engineering advisory, speaking, open-source collaboration, or general questions."
+>
+  <section class="space-y-8">
+    <header class="space-y-2">
+      <h1 class="text-2xl font-medium tracking-tight text-foreground">
+        Contact
+      </h1>
+      <p class="text-[15px] leading-relaxed text-muted-foreground">
+        {siteConfig.availability}. The fastest way to reach me is via email or
+        any of the channels below.
+      </p>
+    </header>
+
+    <div class="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border p-4">
+      <div class="space-y-0.5">
+        <p class="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          Direct Email
+        </p>
+        <p class="text-sm text-foreground">
+          Copy my address or open your mail client
+        </p>
+      </div>
+      <CopyEmailButton client:load email={siteConfig.email} />
+    </div>
+
+    <div class="space-y-3">
+      <h2 class="text-sm font-medium tracking-tight">Elsewhere</h2>
+      <ul class="divide-y divide-border rounded-lg border border-border">
+        {
+          siteConfig.socials.map((social) => {
+            const isExternal = social.href.startsWith('http');
+            return (
+              <li>
+                <a
+                  href={social.href}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  class="flex items-center justify-between px-4 py-3 text-sm transition-colors hover:bg-muted/40"
+                >
+                  <span class="font-medium text-foreground">
+                    {social.label}
+                  </span>
+                  <span class="font-mono text-xs text-muted-foreground">
+                    {social.handle} ↗
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+
+    <Separator />
+
+    <ContactForm client:load recipientEmail={siteConfig.email} />
+  </section>
+</BaseLayout>
