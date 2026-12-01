@@ -3,7 +3,7 @@ export interface ProjectItem {
   title: string;
   description: string;
   year: string;
-  category: "Open Source" | "Web Apps" | "Developer Tools";
+  category: any;
   tags: string[];
   repoUrl?: string;
   liveUrl?: string;
@@ -28,9 +28,9 @@ export const siteConfig = {
   role: "Educator",
   availability: "Open for any job opportunity",
   bioShort:
-    "I mostly spend my days as teacher and being an AI trainer by night",
+    "I mostly spend my day as teacher and software engineer and writer by night",
   bioLong: [
-    "I've spent most of my time learning, unlearning and teaching something that (i think) I've already known. I like reading books mostly about classic literature, philosophy, and history. Beside I'm dedicating myself on writing, I'm also tech enthusiast in coding and AI stuff. I utilize it a lot on my job especially reporting grade and other administrative mumbo-jumbo",
+    "I've spent most of my time learning, unlearning and teaching something that (i think) I've already known. I like reading books mostly about classic literature, philosophy, and history. Beside I'm dedicating myself on writing, I'm also tech enthusiast in software engineering and AI stuff. I utilize it a lot on my job especially reporting grade and other administratives",
   ],
   focusAreas: [
     "Mathematic",
@@ -60,15 +60,27 @@ export const siteConfig = {
 
 export const projects: ProjectItem[] = [
   {
-    slug: "mono-ui",
-    title: "Mono UI",
+    slug: "listenerz",
+    title: "Listenerz",
     description:
-      "Zero-runtime, accessible component primitives built on Radix and Tailwind CSS v4 with strict TypeScript ergonomics.",
+      "Platform to creat English listening session worksheet for students.",
     year: "2026",
-    category: "Open Source",
-    tags: ["TypeScript", "React", "Tailwind CSS", "Radix UI"],
-    repoUrl: "https://github.com",
-    liveUrl: "https://example.com",
+    category: "SaaS Product",
+    tags: ["SaaS"],
+    repoUrl: "https://github.com/#",
+    liveUrl: "https://google.com",
+    featured: true,
+    highlight: "2.4k stars",
+  },
+  {
+    slug: "enstitute",
+    title: "Enstitute LMS",
+    description: "Learning management system to handle classroom.",
+    year: "2026",
+    category: "SaaS Product",
+    tags: ["SaaS"],
+    repoUrl: "https://github.com/#",
+    liveUrl: "https://google.com",
     featured: true,
     highlight: "2.4k stars",
   },
